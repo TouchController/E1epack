@@ -28,8 +28,6 @@ execute if score loaded tmp matches 1 run say DFL is loaded
 
 If you encounter any problems, please click [here](https://github.com/TouchController/E1epack/issues/new/choose) to give feedback.
 
----
-
 # Function Description
 
 ## Start
