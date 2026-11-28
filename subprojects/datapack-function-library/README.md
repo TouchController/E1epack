@@ -352,6 +352,15 @@ execute if score loaded tmp matches 1 run say DFL已加载
 - 创建名为 dfl_scoreboard 的记分项；
 - 将实体数量写入 entity 的 dfl_scoreboard 记分项。
 
+### 获取视角一侧的实体数
+
+函数用法：`/function dfl:lib/get_side_entity_count/{side}`
+
+- 可选 front、back、left、right、up、down 6 个方向，需要替换上述命令中的 `{side}`；
+- 创建名为 dfl_{side}_entity 的记分项；
+- 基于命令执行者的视角朝向，将其视角 {side} 侧的实体数量写入此实体的记分项；
+- 示例：`/execute as @a run function dfl:lib/get_side_entity_count/front`。
+
 ### 获取实体密度
 
 函数用法：`/function dfl:lib/get_entity_density`
@@ -437,8 +446,8 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 函数用法：`/function dfl:lib/get_pos`
 
-- 分别创建名为 `dfl_entity_pos_x`、`dfl_entity_pos_y`、`dfl_entity_pos_z` 的记分项。
-- 读取命令执行者的 `Pos` NBT 列表并更新命令执行者在这些记分项中的分数。
+- 分别创建名为 `dfl_entity_pos_x`、`dfl_entity_pos_y`、`dfl_entity_pos_z` 的记分项；
+- 读取命令执行者的 `Pos` NBT 列表并更新命令执行者在这些记分项中的分数；
 - 使用 `/execute as @a run function dfl:lib/get_pos` 将所有玩家的位置写入该记分项。
 
 # 对话框说明
