@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Steinverschwinden Erweitert: Oberwelt-Einstellungen",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Stein ersetzen durch:",
   "dialog.stone_disappearance.advanced_overworld.min": "Oberwelt-Untergrenze",
-  "title.lucky_block_island.error.subtitle": "Validierung der Dimensionseinstellungen fehlgeschlagen!",
-  "title.lucky_block_island.error.actionbar": "Bitte lade das Datenpaket beim Erstellen der Welt!",
   "dialog.sd.options.title": "SD-Einstellungen",
   "tick.show.entity.dfl.entity.num": "Entitätsanzahl: %s",
   "tick.kill.dfl.entity.clear.notification": "Zu viele Entitäten, %s Entitäten entfernt",

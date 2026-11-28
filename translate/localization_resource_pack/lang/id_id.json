@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Pengaturan Lanjutan Stone Disappearance: Overworld",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Ganti batu dengan: ",
   "dialog.stone_disappearance.advanced_overworld.min": "Batas bawah Overworld",
-  "title.lucky_block_island.error.subtitle": "Validasi pengaturan dimensi gagal!",
-  "title.lucky_block_island.error.actionbar": "Silakan muat datapack saat membuat dunia!",
   "dialog.sd.options.title": "Pengaturan SD",
   "tick.show.entity.dfl.entity.num": "Jumlah entitas: %s",
   "tick.kill.dfl.entity.clear.notification": "Entitas terlalu banyak, %s entitas telah dibersihkan",

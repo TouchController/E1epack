@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Steen verdwijning geavanceerd: Bovenwereld instellingen",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Vervang steen door:",
   "dialog.stone_disappearance.advanced_overworld.min": "Bovenwereld ondergrens",
-  "title.lucky_block_island.error.subtitle": "Validatie van dimensie-instellingen mislukt!",
-  "title.lucky_block_island.error.actionbar": "Laad het datapack bij het aanmaken van de wereld!",
   "dialog.sd.options.title": "SD-instellingen",
   "tick.show.entity.dfl.entity.num": "Entiteiten: %s",
   "tick.kill.dfl.entity.clear.notification": "Te veel entiteiten, %s entiteiten verwijderd",

@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "石消失詳細設定：オーバーワールド設定",
   "dialog.stone_disappearance.advanced.replace_stone_with": "石を置き換えるブロック：",
   "dialog.stone_disappearance.advanced_overworld.min": "オーバーワールド下限",
-  "title.lucky_block_island.error.subtitle": "ディメンション設定の検証に失敗しました！",
-  "title.lucky_block_island.error.actionbar": "ワールド作成時にデータパックを読み込んでください！",
   "dialog.sd.options.title": "SD設定",
   "tick.show.entity.dfl.entity.num": "エンティティ数：%s",
   "tick.kill.dfl.entity.clear.notification": "エンティティが多すぎるため、%s体のエンティティを削除しました",

@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Cài đặt Nâng cao Đá Biến Mất: Cài đặt Thế giới Chính",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Thay thế đá bằng:",
   "dialog.stone_disappearance.advanced_overworld.min": "Giới hạn dưới Thế giới Chính",
-  "title.lucky_block_island.error.subtitle": "Xác thực cài đặt chiều không gian thất bại!",
-  "title.lucky_block_island.error.actionbar": "Vui lòng tải gói dữ liệu khi tạo thế giới!",
   "dialog.sd.options.title": "Cài đặt Đá Biến Mất",
   "tick.show.entity.dfl.entity.num": "Số thực thể: %s",
   "tick.kill.dfl.entity.clear.notification": "Quá nhiều thực thể, đã xóa %s thực thể",

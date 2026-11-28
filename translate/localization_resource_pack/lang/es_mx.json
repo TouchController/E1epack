@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Ajustes Avanzados: Superficie",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Reemplazar piedra con:",
   "dialog.stone_disappearance.advanced_overworld.min": "Límite inferior de la Superficie",
-  "title.lucky_block_island.error.subtitle": "¡Falló la validación de la configuración de dimensión!",
-  "title.lucky_block_island.error.actionbar": "¡Carga el paquete de datos al crear el mundo!",
   "dialog.sd.options.title": "Configuración de SD",
   "tick.show.entity.dfl.entity.num": "Entidades: %s",
   "tick.kill.dfl.entity.clear.notification": "Demasiadas entidades, se eliminaron %s",

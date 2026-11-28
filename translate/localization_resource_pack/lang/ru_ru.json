@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Расширенные настройки исчезновения камня: Верхний мир",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Заменять камень на:",
   "dialog.stone_disappearance.advanced_overworld.min": "Нижняя граница Верхнего мира",
-  "title.lucky_block_island.error.subtitle": "Ошибка проверки настроек измерения!",
-  "title.lucky_block_island.error.actionbar": "Пожалуйста, загрузите пакет данных при создании мира!",
   "dialog.sd.options.title": "Настройки исчезновения камня",
   "tick.show.entity.dfl.entity.num": "Количество сущностей: %s",
   "tick.kill.dfl.entity.clear.notification": "Слишком много сущностей, удалено %s сущностей",

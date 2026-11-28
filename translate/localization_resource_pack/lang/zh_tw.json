@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "石頭消失進階設定：主世界設定",
   "dialog.stone_disappearance.advanced.replace_stone_with": "將石頭替換為：",
   "dialog.stone_disappearance.advanced_overworld.min": "主世界下限",
-  "title.lucky_block_island.error.subtitle": "維度設定驗證失敗！",
-  "title.lucky_block_island.error.actionbar": "請在建立世界時載入資料包！",
   "dialog.sd.options.title": "石頭消失設定",
   "tick.show.entity.dfl.entity.num": "實體數量：%s",
   "tick.kill.dfl.entity.clear.notification": "實體過多，已清除 %s 個實體",

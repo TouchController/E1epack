@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Taş Yok Olma Gelişmiş Ayarları: Yeryüzü Ayarları",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Taşı şununla değiştir:",
   "dialog.stone_disappearance.advanced_overworld.min": "Yeryüzü alt sınırı",
-  "title.lucky_block_island.error.subtitle": "Boyut ayarları doğrulaması başarısız oldu!",
-  "title.lucky_block_island.error.actionbar": "Lütfen dünyayı oluştururken veri paketini yükleyin!",
   "dialog.sd.options.title": "SD Ayarları",
   "tick.show.entity.dfl.entity.num": "Varlık sayısı: %s",
   "tick.kill.dfl.entity.clear.notification": "Çok fazla varlık var, %s varlık temizlendi",

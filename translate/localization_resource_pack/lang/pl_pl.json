@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Zaawansowane ustawienia znikania kamienia: Świat",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Zastąp kamień: ",
   "dialog.stone_disappearance.advanced_overworld.min": "Dolna granica Świata",
-  "title.lucky_block_island.error.subtitle": "Weryfikacja ustawień wymiaru nie powiodła się!",
-  "title.lucky_block_island.error.actionbar": "Wczytaj pakiet danych podczas tworzenia świata!",
   "dialog.sd.options.title": "Ustawienia SD",
   "tick.show.entity.dfl.entity.num": "Liczba bytów: %s",
   "tick.kill.dfl.entity.clear.notification": "Zbyt wiele bytów, usunięto %s",

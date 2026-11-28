@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Impostazioni avanzate Scomparsa Pietra: Overworld",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Sostituisci la pietra con:",
   "dialog.stone_disappearance.advanced_overworld.min": "Limite inferiore Overworld",
-  "title.lucky_block_island.error.subtitle": "Validazione impostazioni dimensione fallita!",
-  "title.lucky_block_island.error.actionbar": "Carica il datapack durante la creazione del mondo!",
   "dialog.sd.options.title": "Impostazioni SD",
   "tick.show.entity.dfl.entity.num": "Numero di entità: %s",
   "tick.kill.dfl.entity.clear.notification": "Troppe entità, sono state rimosse %s entità",

@@ -11,8 +11,6 @@
   "dialog.stone_disappearance.advanced_overworld.title": "Paramètres avancés de Stone Disappearance : Surface",
   "dialog.stone_disappearance.advanced.replace_stone_with": "Remplacer la pierre par :",
   "dialog.stone_disappearance.advanced_overworld.min": "Limite inférieure de la Surface",
-  "title.lucky_block_island.error.subtitle": "Échec de la validation des paramètres de dimension!",
-  "title.lucky_block_island.error.actionbar": "Veuillez charger le pack de données lors de la création du monde!",
   "dialog.sd.options.title": "Paramètres SD",
   "tick.show.entity.dfl.entity.num": "Nombre d'entités : %s",
   "tick.kill.dfl.entity.clear.notification": "Trop d'entités, %s entités ont été supprimées",
