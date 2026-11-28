@@ -57,18 +57,15 @@ def get_namespace_list() -> List[str]:
     return namespaces
 
 
-def load_namespace_translations(namespace: str, lang_code: str) -> Dict[str, str]:
-    """加载指定命名空间的翻译"""
-    # 先尝试从assets目录加载
+def load_authoritative_translations(namespace: str, lang_code: str) -> Dict[str, str]:
+    """仅从 assets 目录加载该语言的权威译文。
+
+    assets 中的条目在构建时覆盖 translate，由人工维护；因此这些键既不应进入
+    翻译任务，也不应被 AI 译文覆盖。
+    """
     assets_file = Path(ASSETS_DIR) / namespace / "lang" / f"{lang_code}.json"
     if assets_file.exists():
         return load_json_file(str(assets_file)) or {}
-
-    # 再尝试从translate目录加载
-    translate_file = Path(TRANSLATE_DIR) / namespace / "lang" / f"{lang_code}.json"
-    if translate_file.exists():
-        return load_json_file(str(translate_file)) or {}
-
     return {}
 
 
@@ -92,6 +89,19 @@ def save_namespace_translations(namespace: str, lang_code: str, translations: Di
 
     translate_file = translate_dir / f"{lang_code}.json"
     return save_json_file(str(translate_file), translations)
+
+
+def delete_namespace_translations(namespace: str, lang_code: str) -> bool:
+    """删除 translate 中该语言的翻译文件（该语言已无机器译文时使用）"""
+    translate_file = Path(TRANSLATE_DIR) / namespace / "lang" / f"{lang_code}.json"
+    if not translate_file.exists():
+        return True
+    try:
+        translate_file.unlink()
+        return True
+    except OSError as e:
+        log_progress(f"删除翻译文件失败 {translate_file}: {e}", "error")
+        return False
 
 
 def merge_namespace_translations(namespace: str, lang_code: str) -> Dict[str, any]:
@@ -185,16 +195,32 @@ def get_merged_reference_translations(namespace: str) -> Dict[str, any]:
     return merged_dict
 
 
-def find_existing_translations(lang_code: str) -> Dict[str, str]:
-    """查找现有的翻译文件"""
-    existing_translations = {}
+def get_translation_source(namespace: str, lang_code: str, source_dict: Optional[Dict[str, any]] = None) -> Dict[str, any]:
+    """该语言的待翻译源：合并源中排除 assets 已为该语言提供权威译文的键。
 
-    # 动态查找assets目录中的所有命名空间
-    for namespace in get_namespace_list():
-        namespace_translations = load_namespace_translations(namespace, lang_code)
-        existing_translations.update(namespace_translations)
+    Args:
+        namespace: 命名空间名称
+        lang_code: 目标语言代码
+        source_dict: 合并后的参考翻译；省略时自动加载
 
-    return existing_translations
+    Returns:
+        Dict[str, any]: 需要由翻译脚本产出的键值对（保持源顺序）
+    """
+    if source_dict is None:
+        source_dict = get_merged_reference_translations(namespace)
+
+    authoritative = load_authoritative_translations(namespace, lang_code)
+    return {key: value for key, value in source_dict.items() if key not in authoritative}
+
+
+def get_untranslated_source(namespace: str, lang_code: str, source_dict: Optional[Dict[str, any]] = None) -> Dict[str, any]:
+    """待翻译源中尚未生成译文的键（translate 中缺失）。
+
+    仅用于增量模式：源文本已变更但 translate 中仍存在旧译文的情况由 Git 差异检测处理。
+    """
+    pending = get_translation_source(namespace, lang_code, source_dict)
+    existing = load_namespace_translations_from_translate(namespace, lang_code)
+    return {key: value for key, value in pending.items() if key not in existing}
 
 
 def get_context_for_keys(source_dict: Dict[str, str], target_keys: List[str], max_context: int = MAX_CONTEXT, force_context: bool = False) -> Dict[str, any]:

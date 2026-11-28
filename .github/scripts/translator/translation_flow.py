@@ -9,45 +9,29 @@ import shutil
 from typing import Dict, List, Optional, Tuple
 from pathlib import Path
 
-from .config import get_all_target_languages, BATCH_SIZE, MAX_CONTEXT, MIN_KEYS_FOR_CONTEXT, TRANSLATE_DIR
+from .config import get_all_target_languages, BATCH_SIZE, MAX_CONTEXT, MIN_KEYS_FOR_CONTEXT, ASSETS_DIR, TRANSLATE_DIR
 from .logging import log_progress, log_section, log_section_end, ProgressTracker, flush_logs
 from .translator import DeepSeekTranslator
 from .git_changes import get_git_changes
 from .file_ops import (
     get_namespace_list,
+    load_authoritative_translations,
     load_namespace_translations_from_translate,
     save_namespace_translations,
+    delete_namespace_translations,
     get_merged_reference_translations,
+    get_translation_source,
+    get_untranslated_source,
     get_context_for_keys,
 )
 from .config import KeyChange, FileChanges, ChangeType
 
 
-def needs_translation(namespace: str, lang_code: str, source_dict: Dict[str, str]) -> bool:
-    """判断是否需要翻译"""
-    force_translate = os.getenv('FORCE_TRANSLATE', '0') == '1'
-
-    if force_translate:
-        return True
-
-    # 检查已有翻译是否完整（仅检查translate目录）
-    existing_translations = load_namespace_translations_from_translate(namespace, lang_code)
-
-    # 如果没有任何翻译，需要翻译
-    if not existing_translations:
-        return True
-
-    # 检查是否有新的键需要翻译
-    missing_keys = set(source_dict.keys()) - set(existing_translations.keys())
-    if missing_keys:
-        log_progress(f"{lang_code}: 发现 {len(missing_keys)} 个新键需要翻译")
-        return True
-
-    return False
-
-
 def check_missing_translation_files() -> List[Tuple[str, str]]:
     """检查缺失的翻译文件
+
+    只报告该语言仍有待翻译键的缺失文件：若某语言的全部键都由 assets 权威定义，
+    则它本就不需要 translate 文件。
 
     Returns:
         List[Tuple[str, str]]: 缺失文件的 (namespace, lang_code) 列表
@@ -59,7 +43,7 @@ def check_missing_translation_files() -> List[Tuple[str, str]]:
 
     for namespace in namespaces:
         # 检查是否存在任何语言文件
-        namespace_lang_dir = Path("subprojects/Localization-Resource-Pack/assets") / namespace / "lang"
+        namespace_lang_dir = Path(ASSETS_DIR) / namespace / "lang"
         if not namespace_lang_dir.exists():
             continue
 
@@ -68,11 +52,18 @@ def check_missing_translation_files() -> List[Tuple[str, str]]:
         if not has_lang_files:
             continue
 
+        source_dict = get_merged_reference_translations(namespace)
+        if not source_dict:
+            continue
+
         # 检查每种目标语言的翻译文件
         for lang_code, _ in get_all_target_languages().items():
-            translate_file = Path("translate") / namespace / "lang" / f"{lang_code}.json"
-            if not translate_file.exists():
-                missing_files.append((namespace, lang_code))
+            translate_file = Path(TRANSLATE_DIR) / namespace / "lang" / f"{lang_code}.json"
+            if translate_file.exists():
+                continue
+            if not get_translation_source(namespace, lang_code, source_dict):
+                continue  # 该语言的键全部由 assets 权威定义
+            missing_files.append((namespace, lang_code))
 
     if missing_files:
         log_progress(f"发现 {len(missing_files)} 个缺失的翻译文件")
@@ -110,7 +101,10 @@ def create_virtual_changes_for_missing_files(missing_files: List[Tuple[str, str]
 
         # 为每个缺失的语言文件创建补全任务
         for lang_code in lang_codes:
-            keys = [KeyChange(key=key, operation=ChangeType.ADDED.value) for key in source_dict]
+            pending = get_translation_source(namespace, lang_code, source_dict)
+            if not pending:
+                continue
+            keys = [KeyChange(key=key, operation=ChangeType.ADDED.value) for key in pending]
             virtual_changes.append(FileChanges(namespace=namespace, lang_code=lang_code, keys=keys))
             log_progress(f"为命名空间 {namespace} -> {lang_code} 创建缺失文件补全任务：{len(keys)} 个键")
 
@@ -128,21 +122,14 @@ def create_virtual_changes_for_missing_keys() -> List[FileChanges]:
         if not source_dict:
             continue
 
-        source_keys = list(source_dict.keys())
-
         # 遍历所有目标语言
         for lang_code, _ in get_all_target_languages().items():
-            translate_file = Path("translate") / namespace / "lang" / f"{lang_code}.json"
+            translate_file = Path(TRANSLATE_DIR) / namespace / "lang" / f"{lang_code}.json"
             if not translate_file.exists():
                 # 文件缺失的场景由 create_virtual_changes_for_missing_files 处理
                 continue
 
-            # 仅基于 translate 目录检查缺失，assets 将在构建时合并
-            existing_translations = load_namespace_translations_from_translate(namespace, lang_code)
-            existing_keys = set(existing_translations.keys())
-
-            # 仅扫描缺失键（忽略输出目录的修改）
-            missing_keys = [k for k in source_keys if k not in existing_keys]
+            missing_keys = list(get_untranslated_source(namespace, lang_code, source_dict))
             if not missing_keys:
                 continue
 
@@ -154,11 +141,18 @@ def create_virtual_changes_for_missing_keys() -> List[FileChanges]:
 
 
 def perform_cleanup_extra_keys():
-    """清理所有命名空间与语言中的多余键，并保存更新"""
-    # 清理多余的键值对
+    """清理 translate 中不应存在的键，并保存更新
+
+    两类键会被移除：
+    - 源中已不存在的键（多余键）
+    - 该语言已由 assets 提供权威译文的键（构建时覆盖 translate，机器译文无意义）
+
+    某语言的机器译文被清空时直接删除该文件；translate 中存在文件即表示有机器译文。
+    """
     log_progress("开始清理多余的键值对...")
     cleaned_count = 0
     total_keys_removed = 0
+    deleted_files = 0
 
     # 获取所有命名空间
     all_namespaces = get_namespace_list()
@@ -178,34 +172,44 @@ def perform_cleanup_extra_keys():
             # 加载现有翻译（仅检查 translate 目录；assets 在构建时合并，不参与完整性检查）
             existing_translations = load_namespace_translations_from_translate(namespace, lang_code)
             if not existing_translations:
-                log_progress(f"⚠️ 未在 translate 目录找到翻译文件: {namespace} -> {lang_code}", "warning")
+                # 该语言的键全部由 assets 权威定义时本就没有 translate 文件，不算异常
+                if get_translation_source(namespace, lang_code, source_dict):
+                    log_progress(f"⚠️ 未在 translate 目录找到翻译文件: {namespace} -> {lang_code}", "warning")
                 continue
 
             log_progress(f"检查 {namespace} -> {lang_code}: 包含 {len(existing_translations)} 个键")
 
-            # 找出多余的键（在翻译中存在但在源字典中不存在的键）
-            source_keys = set(source_dict.keys())
-            keys_to_remove = [key for key in existing_translations if key not in source_keys]
+            # 多余的键：源中不存在，或该语言已有 assets 权威译文
+            source_keys = set(source_dict)
+            authoritative_keys = set(load_authoritative_translations(namespace, lang_code))
+            keys_to_remove = [key for key in existing_translations if key not in source_keys or key in authoritative_keys]
 
-            if keys_to_remove:
-                log_progress(f"发现 {len(keys_to_remove)} 个多余键: {', '.join(keys_to_remove[:5])}{' 等' if len(keys_to_remove) > 5 else ''}")
-
-                # 移除多余的键
-                for key in keys_to_remove:
-                    del existing_translations[key]
-
-                # 保存更新后的翻译（保存到 translate 目录）
-                try:
-                    if save_namespace_translations(namespace, lang_code, existing_translations):
-                        cleaned_count += 1
-                        total_keys_removed += len(keys_to_remove)
-                        log_progress(f"✓ 清理 {namespace} -> {lang_code}: 移除了 {len(keys_to_remove)} 个多余键", "info")
-                    else:
-                        log_progress(f"✗ 清理失败: {namespace} -> {lang_code}", "error")
-                except Exception as e:
-                    log_progress(f"✗ 清理时发生错误: {namespace} -> {lang_code}, 错误: {str(e)}", "error")
-            else:
+            if not keys_to_remove:
                 log_progress(f"✓ {namespace} -> {lang_code}: 没有多余键", "info")
+                continue
+
+            log_progress(f"发现 {len(keys_to_remove)} 个多余键: {', '.join(keys_to_remove[:5])}{' 等' if len(keys_to_remove) > 5 else ''}")
+
+            for key in keys_to_remove:
+                del existing_translations[key]
+
+            try:
+                if existing_translations:
+                    saved = save_namespace_translations(namespace, lang_code, existing_translations)
+                else:
+                    saved = delete_namespace_translations(namespace, lang_code)
+                    if saved:
+                        deleted_files += 1
+                        log_progress(f"✓ 删除 {namespace} -> {lang_code}: 该语言已无机器译文", "info")
+                if saved:
+                    cleaned_count += 1
+                    total_keys_removed += len(keys_to_remove)
+                    if existing_translations:
+                        log_progress(f"✓ 清理 {namespace} -> {lang_code}: 移除了 {len(keys_to_remove)} 个多余键", "info")
+                else:
+                    log_progress(f"✗ 清理失败: {namespace} -> {lang_code}", "error")
+            except Exception as e:
+                log_progress(f"✗ 清理时发生错误: {namespace} -> {lang_code}, 错误: {str(e)}", "error")
 
     # 清理 translate/ 下不在 assets/ 中的未知命名空间目录
     if os.path.isdir(TRANSLATE_DIR):
@@ -215,7 +219,7 @@ def perform_cleanup_extra_keys():
                 shutil.rmtree(entry_path)
                 log_progress(f"✓ 删除了未知命名空间目录: {entry_path}")
 
-    log_progress(f"清理完成，共清理了 {cleaned_count} 个文件，移除了 {total_keys_removed} 个多余键")
+    log_progress(f"清理完成，共清理了 {cleaned_count} 个文件（删除 {deleted_files} 个），移除了 {total_keys_removed} 个多余键")
 
 
 def continue_full_translation(translator, progress_tracker, namespaces):
@@ -236,27 +240,25 @@ def continue_full_translation(translator, progress_tracker, namespaces):
         log_progress(f"✓ 命名空间 {namespace}：{len(source_dict)} 个键值对")
 
         for lang_code, lang_name in get_all_target_languages().items():
-            # 检查是否需要翻译
-            if not needs_translation(namespace, lang_code, source_dict):
+            # 权威键由 assets 提供，永不进入翻译；增量模式再排除 translate 中已有的译文
+            if force_translate:
+                keys_to_translate = get_translation_source(namespace, lang_code, source_dict)
+            else:
+                keys_to_translate = get_untranslated_source(namespace, lang_code, source_dict)
+
+            if not keys_to_translate:
                 continue
 
             # 加载已有翻译（仅从translate目录）
             existing_translate = load_namespace_translations_from_translate(namespace, lang_code)
 
-            # 确定需要翻译的内容
-            if force_translate:
-                keys_to_translate = source_dict.copy()
-            else:
-                keys_to_translate = {k: v for k, v in source_dict.items() if k not in existing_translate}
-
-            if keys_to_translate:
-                all_translation_tasks.append({
-                    'namespace': namespace,
-                    'lang_code': lang_code,
-                    'lang_name': lang_name,
-                    'texts': keys_to_translate,
-                    'existing_translations': existing_translate
-                })
+            all_translation_tasks.append({
+                'namespace': namespace,
+                'lang_code': lang_code,
+                'lang_name': lang_name,
+                'texts': keys_to_translate,
+                'existing_translations': existing_translate
+            })
 
     if not all_translation_tasks:
         log_progress("所有内容已翻译完成")
@@ -420,6 +422,13 @@ def run_smart_translation(translator):
     for (namespace, lang_code), target_keys in pending.items():
         lang_name = get_all_target_languages()[lang_code]
         source_dict = source_cache[namespace]
+
+        # 该语言已由 assets 权威定义的键不参与翻译（源变更同样不触发）
+        allowed_keys = get_translation_source(namespace, lang_code, source_dict)
+        target_keys = {key: renamed_from for key, renamed_from in target_keys.items() if key in allowed_keys}
+        if not target_keys:
+            continue
+
         existing_translations = load_namespace_translations_from_translate(namespace, lang_code)
 
         # 重命名（值未变）：直接把旧键译文复制到新键，避免重复调用 API
