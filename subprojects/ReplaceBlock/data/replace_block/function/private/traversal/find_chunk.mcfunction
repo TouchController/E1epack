@@ -2,7 +2,7 @@
 
 # 添加临时记分板
 scoreboard objectives add rb.tmp.find_chunk dummy
-# 存储玩家位置
+# 存储玩家位置（实际上由于上游使用marker作为执行者，所以即使是命令方块也能读取位置）
 execute store result score x rb.tmp.find_chunk run data get entity @s Pos[0]
 execute store result score y rb.tmp.find_chunk run data get entity @s Pos[1]
 execute store result score z rb.tmp.find_chunk run data get entity @s Pos[2]

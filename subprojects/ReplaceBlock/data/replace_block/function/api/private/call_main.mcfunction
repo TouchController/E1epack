@@ -13,4 +13,5 @@ scoreboard objectives remove rb.tmp.traversal_chunk
 data remove storage replace_block:data temp
 data remove storage replace_block:data settings
 # 如果main失败，filled_blocks不会被设置，这条命令fail
+# 否则，正常返回filled_blocks的值
 return run scoreboard players get filled_blocks rb.debug
