@@ -16,4 +16,4 @@
 {{content_to_translate}}
 ```
 
-只输出 JSON 对象本身，不要解释。
+输出必须是有效的 JSON 对象，不要添加 markdown 代码块或额外说明
