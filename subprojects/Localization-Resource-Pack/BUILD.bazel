@@ -4,7 +4,7 @@ load("@//rule:version.bzl", "minecraft_versions_range")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files")
 load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
 
-pack_version = "2.2.0"
+pack_version = "3.0.0"
 
 pack_name = "Localization-Resource-Pack"
 
