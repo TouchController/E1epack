@@ -24,7 +24,7 @@ execute unless biome 0 10 0 minecraft:the_void run \
 execute unless biome 0 10 0 minecraft:the_void run \
     return 0
 # 定时清方块
-function lucky_block_island:redstone
+function lucky_block_island:timer
 # 重置出生点
 setworldspawn 0 1 0
 gamerule minecraft:respawn_radius 0
