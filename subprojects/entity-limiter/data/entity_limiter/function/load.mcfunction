@@ -17,5 +17,5 @@ scoreboard players set @e dfl_enable 0
 #删除dfl_need记分板，确保每次加载数据包时都会重置状态
 scoreboard objectives remove dfl_need
 scoreboard objectives add dfl_need dummy
-function no_entity_lag:kill_item
-function no_entity_lag:show_entity
+function entity_limiter:kill_item
+function entity_limiter:show_entity

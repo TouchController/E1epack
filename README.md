@@ -90,10 +90,10 @@ This datapack automatically consumes coal from your inventory to smelt items.
 
 ---
 
-**[NEL]实体卡顿优化 (No Entity Lag)**
+**[EL]实体数量控制 (Entity Limiter)**
 
 让您告别实体过多造成的卡顿和掉帧
 
 Say goodbye to lag and frame drops caused by too many entities.
 
-[Modrinth](https://modrinth.com/project/HydPXwHs) | [MCMOD](https://www.mcmod.cn/class/17576.html) | [GitHub](https://github.com/TouchController/E1epack/tree/main/subprojects/no-entity-lag)
+[Modrinth](https://modrinth.com/project/HydPXwHs) | [MCMOD](https://www.mcmod.cn/class/17576.html) | [GitHub](https://github.com/TouchController/E1epack/tree/main/subprojects/entity-limiter)

@@ -1,0 +1,2 @@
+function dfl:redstone/kill_item
+schedule function entity_limiter:kill_item 600s
