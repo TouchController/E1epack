@@ -41,15 +41,15 @@ execute as @a[scores={clear.offhand=1}] run \
     item replace entity @s weapon.offhand with air
 
 # 放置lucky_block
-setblock 0 0 0 lucky:lucky_block keep
+setblock 0 0 0 lucky:lucky_block{"Luck":50} keep
 
 # 掉落物传送
 execute positioned 0 0 0 as @e[distance=..3,type=item] \
     unless data entity @s Thrower run tp 0 1 0
 
 # 防掉虚空
-execute as @e store result score @s pos run data get entity @s Pos[1]
-execute as @e[scores={pos=..-64},type=!item] run tp @s 0 20 0
+execute as @a store result score @s pos run data get entity @s Pos[1]
+execute as @a[scores={pos=..-64}] run tp @s 0 20 0
 
 # 禁止下界
 execute as @a at @s if dimension minecraft:the_nether \
