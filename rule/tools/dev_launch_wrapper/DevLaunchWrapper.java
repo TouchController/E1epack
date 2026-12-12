@@ -110,7 +110,7 @@ public class DevLaunchWrapper {
                 var serverPropertiesPath = Path.of("server.properties");
                 if (!Files.exists(serverPropertiesPath)) {
                     Files.writeString(serverPropertiesPath,
-                        "online-mode=false\n" +
+                        "online-mode=true\n" +
                         "function-permission-level=4\n" +
                         "enable-rcon=true\n" +
                         "rcon.password=dev\n" +
