@@ -26,8 +26,7 @@ execute unless biome 0 10 0 minecraft:the_void run \
 # 定时清方块
 function lucky_block_island:timer
 # 重置出生点
-setworldspawn 0 1 0
-gamerule minecraft:respawn_radius 0
+function dfl:load/set_world_spawn
 # 添加记分板
 scoreboard objectives add minecraft.is.too.hard trigger
 scoreboard objectives add no.friendly.fire.and.collision trigger
