@@ -7,7 +7,7 @@ scoreboard objectives remove level
 scoreboard objectives setdisplay list
 
 # 执行被测函数
-function dfl:start/show/display_level_in_tab
+function dfl:load/display/display_level_in_tab
 
 # 重复创建同名记分项，失败即说明函数已创建
 execute store success score created testing run scoreboard objectives add level level

@@ -22,21 +22,19 @@ execute unless score loaded tmp matches 1 run say DFL is not loaded
 execute if score loaded tmp matches 1 run say DFL is loaded
 ```
 
-**Note: Some functions have "prerequisite functions" attached to their usage. These functions must be executed once before executing them.**
-
-**Some function usages are followed by `{xx:"xx"}`. These functions are [macro functions](https://minecraft.wiki/w/Function_(Java_Edition)#Macros). When using them, you need to pass parameters through `{<parameter name>:"<content>"}`. The parameter name (such as num) is expressed as: {num} in the text. The parameter format can refer to the function usage, and special formats will be explained.**
+Note: Some function usages contain `{xx:"xx"}`. These functions are [macro functions](https://minecraft.wiki/w/Function_(Java_Edition)#Macros). When using them, you need to pass parameters through `{<parameter name>:"<parameter value>"}`. The text uses markers like {num} to refer to parameters, to explain them.
 
 If you encounter any problems, please click [here](https://github.com/TouchController/E1epack/issues/new/choose) to give feedback.
 
 # Function Description
 
-## Start
+## Load
 
 **Functions in this category are recommended to be executed when the datapack is loaded (reloaded).**
 
 ### Disable Special Damage
 
-Function usage: `/function dfl:start/disable_special_damage`
+Function usage: `/function dfl:load/disable_special_damage`
 
 - Fall damage;
 - Fire damage;
@@ -45,7 +43,7 @@ Function usage: `/function dfl:start/disable_special_damage`
 
 ### Fix the respawn point to 0 0
 
-Function usage: `/function dfl:start/set_world_spawn`
+Function usage: `/function dfl:load/set_world_spawn`
 
 - Set the world respawn point to 0 0 0;
 - Set the respawn point radius to 0;
@@ -53,7 +51,7 @@ Function usage: `/function dfl:start/set_world_spawn`
 
 ### Enable death leaderboard
 
-Function usage: `/function dfl:start/show/enable_death_scoreboard`
+Function usage: `/function dfl:load/display/enable_death_scoreboard`
 
 - Create a scoreboard item named death;
 - The number of deaths will be displayed on the right side of the screen;
@@ -62,7 +60,7 @@ Function usage: `/function dfl:start/show/enable_death_scoreboard`
 
 ### Display player health
 
-Function usage: `/function dfl:start/show/display_health_below_name`
+Function usage: `/function dfl:load/display/display_health_below_name`
 
 - Create a scoreboard item named health;
 - The player's health will be displayed below the player's ID;
@@ -71,7 +69,7 @@ Function usage: `/function dfl:start/show/display_health_below_name`
 
 ### Display player experience level
 
-Function usage: `/function dfl:start/show/display_level_in_tab`
+Function usage: `/function dfl:load/display/display_level_in_tab`
 
 - Create a scoreboard item named level;
 - The experience level of each player will be displayed in the Tab bar (player list bar);
@@ -79,7 +77,7 @@ Function usage: `/function dfl:start/show/display_level_in_tab`
 
 ### Display player health bar
 
-Function usage: `/function dfl:start/show/display_health_in_tab`
+Function usage: `/function dfl:load/display/display_health_in_tab`
 
 - Create a scoreboard item named health;
 - The health bar of each player will be displayed in the Tab bar (player list bar).
@@ -89,7 +87,7 @@ Function usage: `/function dfl:start/show/display_health_in_tab`
 
 ### Quickly create a new team
 
-Function usage: `/function dfl:start/create_teams {team_blue:"blue",team_red:"red",prefix_blue:"blue",prefix_red:"red"}`
+Function usage: `/function dfl:load/create_teams {team_blue:"blue",team_red:"red",prefix_blue:"blue",prefix_red:"red"}`
 
 - Create two teams named {team_blue} and {team_red};
 - The colors are blue and red respectively;
@@ -164,8 +162,6 @@ Function usage: `/function dfl:tick/kill_excess_entities {num:"1000"}`
 
 Function usage: `/function dfl:tick/kill_by_density {num:"50"}`
 
-Prerequisite function: `/function dfl:lib/get_entity_density`
-
 - Make all entities clear these entities when the number of entities within 10 blocks is greater than {num};
 - Will not kill players;
 - Will not kill villagers;
@@ -184,8 +180,6 @@ Function usage: `/function dfl:tick/mith`
 ### Display the number of entities
 
 Function usage: `/function dfl:tick/display_entity_count`
-
-Prerequisite function: `/function dfl:lib/get_entity_count`
 
 - Display the real-time number of entities in the player's action bar (above the shortcut bar).
 - The effect is as follows:
@@ -256,8 +250,6 @@ Function usage: `/function dfl:tick/maintain_item_count {namespace:"minecraft",n
 
 Function usage: `/function dfl:tick/create_rescue_platform`
 
-Prerequisite function: `/function dfl:lib/get_game_time`
-
 - Create a scoreboard item named dfl_slime_marker_temp to store the time when the slime platform is generated;
 - Generate a 3*3 slime platform under the player with the dfl_slime tag and remove the tag. The slime platform can only cover air blocks;
 - The slime blocks at the slime platform position will be cleared after `<slime_time's dfl_scoreboard scoreboard item>` ticks;
@@ -273,8 +265,6 @@ Function usage: `/function dfl:tick/convert_items_to_xp {namespace:"minecraft",n
 ### tpa
 
 Function usage: `/function dfl:tick/teleport_request`
-
-Prerequisite function: `/function dfl:lib/generate_player_id`
 
 - Create scoreboard items named tpa and tpa_enable;
 - Enter `/trigger tpa set <player's id in the dfl_playerid scoreboard, which can be viewed through Tab>` to teleport to the corresponding player;
@@ -318,14 +308,6 @@ Function usage: `/function dfl:timer/clear_items`
 ### Display entity quantity information
 
 Function usage: `/function dfl:timer/display_entity_info`
-
-Prerequisite functions:
-
-`/function dfl:lib/get_entity_count`
-
-`/function dfl:lib/get_item_count`
-
-`/function dfl:lib/non_player_entities`
 
 The effect of this function is as follows:
 

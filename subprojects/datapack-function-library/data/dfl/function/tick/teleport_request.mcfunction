@@ -1,5 +1,8 @@
 ## TPA 系统 - 玩家传送
 
+# 先分配玩家 ID
+function dfl:lib/generate_player_id
+
 # 初始化
 scoreboard objectives add tpa trigger
 scoreboard objectives add tpa_enable trigger

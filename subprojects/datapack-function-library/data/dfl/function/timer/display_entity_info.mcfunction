@@ -1,5 +1,10 @@
 ## 显示实体数量信息
 
+# 先获取实体数量、掉落物数量和非玩家实体数量
+function dfl:lib/get_entity_count
+function dfl:lib/get_item_count
+function dfl:lib/non_player_entities
+
 # 显示标题分隔线
 tellraw @a [\
     {"text": "[DFL]---------------", "color": "gray"}\

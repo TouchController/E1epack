@@ -1,5 +1,5 @@
 # 测试 disable_special_damage 函数
-function dfl:start/disable_special_damage
+function dfl:load/disable_special_damage
 
 # 验证游戏规则已设置
 execute store result score drowning testing run gamerule minecraft:drowning_damage

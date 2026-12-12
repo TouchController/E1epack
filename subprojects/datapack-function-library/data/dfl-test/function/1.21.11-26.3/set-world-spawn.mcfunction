@@ -8,7 +8,7 @@
 gamerule minecraft:respawn_radius 10
 
 # 执行被测函数
-function dfl:start/set_world_spawn
+function dfl:load/set_world_spawn
 
 # 验证 respawn_radius 为 0
 execute store result score radius testing run gamerule minecraft:respawn_radius

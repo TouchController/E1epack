@@ -1,6 +1,9 @@
 ## 自救平台 - 生成史莱姆平台
 # 为带有 dfl_slime 标签的玩家生成临时史莱姆平台，持续10秒后自动清除
 
+# 先获取游戏时间
+function dfl:lib/get_game_time
+
 # 初始化记分板 - 如果不存在则创建主记分板
 function dfl:private/init_scoreboard
 

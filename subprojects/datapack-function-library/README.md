@@ -24,21 +24,19 @@ execute unless score loaded tmp matches 1 run say DFL未加载
 execute if score loaded tmp matches 1 run say DFL已加载
 ```
 
-**注意：有些函数的用法下附有“前置函数”，这些函数执行前必须执行一次前置函数。**
-
-**有些函数用法后带有 {xx:"xx"}，这些函数为[宏函数](https://zh.minecraft.wiki/w/Java%E7%89%88%E5%87%BD%E6%95%B0#%E5%AE%8F)，在使用时需通过 {<参数名>:"<内容>"} 传入参数，参数名（如 num）在正文中表现为：{num}。参数格式可参考函数用法，特殊格式会说明。**
+注意：有些函数用法中带有 {xx:"xx"}，这些函数为[宏函数](https://zh.minecraft.wiki/w/Java%E7%89%88%E5%87%BD%E6%95%B0#%E5%AE%8F)，在使用时需通过 {<参数名>:"<参数值>"} 传入参数。正文中会使用形如 {num} 的标记来引用参数，来对其加以解释。
 
 如果遇到任何问题，请点击 [这里](https://github.com/TouchController/E1epack/issues/new/choose) 反馈。
 
 # 函数说明
 
-## Start
+## Load
 
 **此分类中的函数建议在数据包加载（重载）时执行。**
 
 ### 关闭特殊伤害
 
-函数用法：`/function dfl:start/disable_special_damage`
+函数用法：`/function dfl:load/disable_special_damage`
 
 - 摔落伤害；
 - 火焰伤害；
@@ -47,7 +45,7 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 ### 固定重生点为 0 0
 
-函数用法：`/function dfl:start/set_world_spawn`
+函数用法：`/function dfl:load/set_world_spawn`
 
 - 将世界重生点设为 0 0 0；
 - 将重生点半径设为 0；
@@ -55,7 +53,7 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 ### 开启死亡榜
 
-函数用法：`/function dfl:start/show/enable_death_scoreboard`
+函数用法：`/function dfl:load/display/enable_death_scoreboard`
 
 - 创建名为 death 的记分项；
 - 会在屏幕右侧显示死亡次数；
@@ -64,7 +62,7 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 ### 显示玩家血量
 
-函数用法：`/function dfl:start/show/display_health_below_name`
+函数用法：`/function dfl:load/display/display_health_below_name`
 
 - 创建名为 health 的记分项；
 - 会在玩家 ID 下方显示玩家血量；
@@ -73,7 +71,7 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 ### 显示玩家经验等级
 
-函数用法：`/function dfl:start/show/display_level_in_tab`
+函数用法：`/function dfl:load/display/display_level_in_tab`
 
 - 创建名为 level 的记分项；
 - 会在 Tab 栏（玩家列表栏）显示每名玩家的经验等级；
@@ -81,7 +79,7 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 ### 显示玩家血条
 
-函数用法：`/function dfl:start/show/display_health_in_tab`
+函数用法：`/function dfl:load/display/display_health_in_tab`
 
 - 创建名为 health 的记分项；
 - 会在 Tab 栏（玩家列表栏）显示每名玩家的血条。
@@ -91,7 +89,7 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 ### 快速新建队伍
 
-函数用法：`/function dfl:start/create_teams {team_blue:"blue",team_red:"red",prefix_blue:"blue",prefix_red:"red"}`
+函数用法：`/function dfl:load/create_teams {team_blue:"blue",team_red:"red",prefix_blue:"blue",prefix_red:"red"}`
 
 - 创建两个队伍，名称为 {team_blue} 和 {team_red}；
 - 颜色分别为 blue 和 red；
@@ -166,8 +164,6 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 函数用法：`/function dfl:tick/kill_by_density {num:"50"}`
 
-前置函数：`/function dfl:lib/get_entity_density`
-
 - 令所有实体在附近 10 格内实体数大于 {num} 时清除这些实体；
 - 不会杀死玩家；
 - 不会杀死村民；
@@ -186,8 +182,6 @@ execute if score loaded tmp matches 1 run say DFL已加载
 ### 显示实体数
 
 函数用法：`/function dfl:tick/display_entity_count`
-
-前置函数：`/function dfl:lib/get_entity_count`
 
 - 在玩家动作栏（快捷栏上方）显示实时实体数量。
 - 效果如下：
@@ -258,8 +252,6 @@ execute if score loaded tmp matches 1 run say DFL已加载
 
 函数用法：`/function dfl:tick/create_rescue_platform`
 
-前置函数：`/function dfl:lib/get_game_time`
-
 - 创建名为 dfl_slime_marker_temp 的记分项，用于储存史莱姆平台生成时的时间；
 - 在拥有 dfl_slime 标签的玩家脚下生成一个 3*3 的史莱姆平台并移除标签，史莱姆平台只能覆盖掉空气方块；
 - 会在 `<slime_time 的 dfl_scoreboard 记分项>` tick 后清除史莱姆平台位置上的史莱姆方块；
@@ -275,8 +267,6 @@ execute if score loaded tmp matches 1 run say DFL已加载
 ### tpa
 
 函数用法：`/function dfl:tick/teleport_request`
-
-前置函数：`/function dfl:lib/generate_player_id`
 
 - 创建名为 tpa 和 tpa_enable 的记分项；
 - 输入 `/trigger tpa set <玩家在 dfl_playerid 记分项中的 id，可以通过 Tab 查看>` 以传送到对应玩家；
@@ -320,14 +310,6 @@ execute if score loaded tmp matches 1 run say DFL已加载
 ### 显示实体数量信息
 
 函数用法：`/function dfl:timer/display_entity_info`
-
-前置函数：
-
-`/function dfl:lib/get_entity_count`
-
-`/function dfl:lib/get_item_count`
-
-`/function dfl:lib/non_player_entities`
 
 此函数效果如下：
 

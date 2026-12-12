@@ -7,7 +7,7 @@ scoreboard objectives remove death
 scoreboard objectives setdisplay sidebar
 
 # 执行被测函数
-function dfl:start/show/enable_death_scoreboard
+function dfl:load/display/enable_death_scoreboard
 
 # 重复创建同名记分项，失败即说明函数已创建
 execute store success score created testing run scoreboard objectives add death deathCount
