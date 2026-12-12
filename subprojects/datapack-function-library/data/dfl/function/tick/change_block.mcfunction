@@ -1,6 +1,6 @@
 ## 大范围替换方块
 
-# 解除命令修改限制，允许大范围操作
+# 修改fill上限
 gamerule minecraft:max_block_modifications 2147483647
 
 # 以玩家为中心替换指定范围内的方块
