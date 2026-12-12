@@ -1,0 +1,64 @@
+{
+    "values": [
+        {
+            "id": "minecraft:area_effect_cloud",
+            "required": false
+        },
+        {
+            "id": "minecraft:cushion",
+            "required": false
+        },
+        {
+            "id": "minecraft:end_crystal",
+            "required": false
+        },
+        {
+            "id": "minecraft:evoker_fangs",
+            "required": false
+        },
+        {
+            "id": "minecraft:experience_orb",
+            "required": false
+        },
+        {
+            "id": "minecraft:eye_of_ender",
+            "required": false
+        },
+        {
+            "id": "minecraft:falling_block",
+            "required": false
+        },
+        {
+            "id": "minecraft:glow_item_frame",
+            "required": false
+        },
+        {
+            "id": "minecraft:item",
+            "required": false
+        },
+        {
+            "id": "minecraft:item_frame",
+            "required": false
+        },
+        {
+            "id": "minecraft:leash_knot",
+            "required": false
+        },
+        {
+            "id": "minecraft:lightning_bolt",
+            "required": false
+        },
+        {
+            "id": "minecraft:ominous_item_spawner",
+            "required": false
+        },
+        {
+            "id": "minecraft:painting",
+            "required": false
+        },
+        {
+            "id": "minecraft:tnt",
+            "required": false
+        }
+    ]
+}

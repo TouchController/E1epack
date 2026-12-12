@@ -277,8 +277,14 @@ def complete_datapack_config(
     # 拆分 namespace JSON
     all_ns_json = native.glob(["data/%s/**/*.json" % pack_id], allow_empty = True)
     ns_tag_pattern = "data/%s/tags/function/" % pack_id
+    ns_entity_tag_pattern = "data/%s/tags/entity_type/" % pack_id
     namespace_function_tags = [f for f in all_ns_json if ns_tag_pattern in f]
-    namespace_json = [f for f in all_ns_json if ns_tag_pattern not in f]
+    namespace_entity_tags = [f for f in all_ns_json if ns_entity_tag_pattern in f]
+    namespace_json = [
+        f
+        for f in all_ns_json
+        if ns_tag_pattern not in f and ns_entity_tag_pattern not in f
+    ]
 
     functions_srcs = native.glob(
         include = func_config["functions_include"],
@@ -352,6 +358,26 @@ def complete_datapack_config(
         ":package_namespace_function_tags_singular",
         ":package_namespace_function_tags_plural",
     ]
+
+    # 1.21 起实体类型标签目录由 entity_types 重命名为 entity_type，双发以兼容旧版本
+    if namespace_entity_tags:
+        process_json(name = "compress_namespace_entity_tags", srcs = namespace_entity_tags)
+        pkg_files(
+            name = "package_namespace_entity_tags_singular",
+            srcs = [":compress_namespace_entity_tags"],
+            prefix = "data/" + pack_id + "/tags/entity_type",
+            strip_prefix = "data/" + pack_id + "/tags/entity_type",
+        )
+        pkg_files(
+            name = "package_namespace_entity_tags_plural",
+            srcs = [":compress_namespace_entity_tags"],
+            prefix = "data/" + pack_id + "/tags/entity_types",
+            strip_prefix = "data/" + pack_id + "/tags/entity_type",
+        )
+        ns_tags_target += [
+            ":package_namespace_entity_tags_singular",
+            ":package_namespace_entity_tags_plural",
+        ]
 
     process_json(name = "compress_minecraft_json", srcs = mc_json)
     pkg_files(

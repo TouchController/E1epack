@@ -1,0 +1,16 @@
+{
+    "values": [
+        {
+            "id": "#dfl:mobs.friendly",
+            "required": false
+        },
+        {
+            "id": "#dfl:mobs.hostile",
+            "required": false
+        },
+        {
+            "id": "minecraft:player",
+            "required": false
+        }
+    ]
+}

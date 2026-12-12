@@ -1,0 +1,12 @@
+{
+    "values": [
+        {
+            "id": "#dfl:mobs",
+            "required": false
+        },
+        {
+            "id": "#dfl:non_mob",
+            "required": false
+        }
+    ]
+}

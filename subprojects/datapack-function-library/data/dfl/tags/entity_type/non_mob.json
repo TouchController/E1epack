@@ -1,0 +1,20 @@
+{
+    "values": [
+        {
+            "id": "#dfl:non_mob.misc",
+            "required": false
+        },
+        {
+            "id": "#dfl:non_mob.projectiles",
+            "required": false
+        },
+        {
+            "id": "#dfl:non_mob.technical",
+            "required": false
+        },
+        {
+            "id": "#dfl:non_mob.vehicles",
+            "required": false
+        }
+    ]
+}
