@@ -11,7 +11,7 @@
   "body": [
     {
       "type": "plain_message",
-      "width": 1000,
+      "width": 400,
       "contents": {
         "translate": "dialog.white.elephant.options.admin_only",
         "fallback": "只有管理员才能修改设置！",

@@ -6,7 +6,7 @@
   "body": [
     {
       "type": "plain_message",
-      "width": 1000,
+      "width": 400,
       "contents": {
         "translate": "dialog.white.elephant.new_player.line1",
         "fallback": "%s 数据包已加载到此世界中！",
@@ -31,7 +31,7 @@
     },
     {
       "type": "plain_message",
-      "width": 1000,
+      "width": 400,
       "contents": [
         {
           "translate": "dialog.white.elephant.new_player.author",
@@ -55,7 +55,7 @@
     },
     {
       "type": "plain_message",
-      "width": 1000,
+      "width": 400,
       "contents": [
         {
           "translate": "dialog.white.elephant.new_player.tech_support",
@@ -79,7 +79,7 @@
     },
     {
       "type": "plain_message",
-      "width": 1000,
+      "width": 400,
       "contents": {
         "translate": "dialog.white.elephant.new_player.license",
         "fallback": "本数据包使用 %s 开源协议",

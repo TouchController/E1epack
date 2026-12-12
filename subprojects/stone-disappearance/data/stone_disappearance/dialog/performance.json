@@ -31,7 +31,7 @@
     "body": [
         {
             "type": "plain_message",
-            "width": 1000,
+            "width": 400,
             "contents": {
                 "translate": "dialog.white.elephant.common.technical_limitation",
                 "fallback": "由于技术限制，此处显示的设置均为默认值",

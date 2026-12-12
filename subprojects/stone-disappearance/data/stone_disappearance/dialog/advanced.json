@@ -7,7 +7,7 @@
     "body": [
         {
             "type": "plain_message",
-            "width": 1000,
+            "width": 400,
             "contents": {
                 "translate": "dialog.stone_disappearance.advanced.warning",
                 "fallback": "不正确的设置可能导致数据包崩溃！",
