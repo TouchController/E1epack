@@ -12,9 +12,9 @@ $execute if score @s dfl_$(namespace).$(name)_count matches 1.. \
 $execute if score @s dfl_$(namespace).$(name)_count matches 1.. \
     run clear @s $(name) 1
 
-# 如果物品数量为0，返回失败状态
+# 如果物品数量为0，返回
 $execute if score @s dfl_$(namespace).$(name)_count matches 0 \
-    run return fail
+    run return 1
 
 # 递归调用自身，继续处理剩余物品
 $function dfl:tick/clear_and_execute_multiple {namespace:"$(namespace)",name:"$(name)",run:"$(run)"}
